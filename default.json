@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "CustomStack defaults for managed sites. Automerge is not on here: see automerge.json.",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":timezone(America/New_York)",
+    ":maintainLockFilesWeekly",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "labels": ["dependencies"],
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"],
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null
+  },
+  "packageRules": [
+    {
+      "description": "Batch minor and patch updates to dev tools into one PR.",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev dependencies (non-major)"
+    },
+    {
+      "description": "Next.js and React are released to work together, so they update together.",
+      "matchPackageNames": ["next", "@next/**", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"],
+      "groupName": "Next.js and React"
+    },
+    {
+      "description": "One PR moves Node everywhere it is set (.nvmrc, Dockerfile, engines), so Docker and Vercel never run different versions.",
+      "matchDepNames": ["node"],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "A new @types/node major goes with the Node.js update, not with the dev tools.",
+      "matchPackageNames": ["@types/node"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Node.js"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in automerge. Add only to repos whose branch protection requires CI (tests, Docker build) and the Vercel check.",
+  "lockFileMaintenance": { "automerge": true },
+  "packageRules": [
+    {
+      "description": "Minor, patch, pin and digest updates merge themselves once every required check passes.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Majors, Next.js/React and Node always get a person's review.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "matchPackageNames": ["next", "@next/**", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom", "@types/node"],
+      "automerge": false
+    },
+    {
+      "matchDepNames": ["node"],
+      "automerge": false
+    }
+  ]
+}
