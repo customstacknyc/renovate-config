@@ -18,11 +18,11 @@ Anything specific to one site goes in that site's own `renovate.json`, not here.
 
 ## What the defaults do (`default.json`)
 
-- Opens update PRs on Monday mornings (New York time), at most 5 at a time, with a Dependency Dashboard issue listing everything pending.
+- Opens update PRs on Mondays (New York time), at most 5 at a time, with a Dependency Dashboard issue listing everything pending. The window is the whole day because the hosted Renovate app doesn't run every hour and can miss a short one.
 - Waits 3 days after a release before proposing it, so broken or compromised releases are usually pulled first.
 - Security fixes skip both the schedule and the wait.
 - Groups updates: dev tools (minor and patch) in one PR; Next.js and React together; Node in `.nvmrc`, the Dockerfile and `engines` together.
-- Refreshes the lockfile weekly and pins GitHub Actions to exact commits.
+- Refreshes the lockfile weekly (also on Mondays) and pins GitHub Actions to exact commits.
 - Never merges anything by itself.
 
 ## Automerge (`automerge.json`)

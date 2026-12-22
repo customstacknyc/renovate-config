@@ -8,7 +8,8 @@
     ":maintainLockFilesWeekly",
     "helpers:pinGitHubActionDigests"
   ],
-  "schedule": ["before 6am on monday"],
+  "schedule": ["on monday"],
+  "lockFileMaintenance": { "schedule": ["on monday"] },
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 5,
