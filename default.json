@@ -43,6 +43,11 @@
       "matchPackageNames": ["@types/node"],
       "matchUpdateTypes": ["major"],
       "groupName": "Node.js"
+    },
+    {
+      "description": "Hold ESLint at 9. eslint-config-next uses eslint-plugin-react, eslint-plugin-import and eslint-plugin-jsx-a11y, which only support ESLint up to 9 (latest: 7.37.5, 2.32.0, 6.10.2). Remove this rule once all three list ESLint 10 in their peerDependencies.",
+      "matchPackageNames": ["eslint"],
+      "allowedVersions": "<10"
     }
   ]
 }

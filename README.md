@@ -25,6 +25,10 @@ Anything specific to one site goes in that site's own `renovate.json`, not here.
 - Refreshes the lockfile weekly (also on Mondays) and pins GitHub Actions to exact commits.
 - Never merges anything by itself.
 
+### Held back
+
+- **ESLint stays on 9.** The plugins Next.js's lint config uses (`eslint-plugin-react`, `eslint-plugin-import`, `eslint-plugin-jsx-a11y`) don't support ESLint 10 yet: npm has to override their peer requirements to install it. Remove the rule from `default.json` once all three list ESLint 10 in `peerDependencies`; Renovate then offers ESLint 10 again in every repo.
+
 ## Automerge (`automerge.json`)
 
 Turn it on per repo, and only once branch protection on `main` requires CI (tests and Docker build) **and** the Vercel check, so both the primary and the failover are tested:
